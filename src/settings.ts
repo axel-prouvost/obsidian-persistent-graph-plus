@@ -161,8 +161,6 @@ export class PersistentGraphSettingTab extends PluginSettingTab {
 
 		containerEl.empty();
 
-		containerEl.createEl('h2', { text: 'Persistent Graph Plus' });
-
 		this.UIAutomaticallyRestoreNodePositions();
 		this.UIEnableSaveOptions();
 		this.UIEnableWorkspaces();
@@ -317,7 +315,7 @@ export class PersistentGraphSettingTab extends PluginSettingTab {
 	UICustomViewFromNote() {
 		const { containerEl } = this;
 
-		containerEl.createEl('h3', { text: 'Custom view (from a note)' });
+		new Setting(containerEl).setName('Custom view (from a note)').setHeading();
 
 		const bookmarkTitles = this.plugin.bookmarkManager.listGraphBookmarkTitles();
 		const currentTitle = this.plugin.settings.customViewBookmarkTitle;

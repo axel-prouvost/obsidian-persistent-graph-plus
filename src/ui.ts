@@ -24,8 +24,10 @@ export function addGraphButtons(leaf: CustomLeaf, graphManager: GraphManager, pl
 			openFindNodeModal(plugin.app, leaf, plugin.nodeFinder), 'persistent-graph-find-btn');
 		const restoreBtn = createBtn('rotate-ccw', 'Restore graph positions', () =>
 			graphManager.restoreGraphData(graphManager.getGraphData()), 'persistent-graph-restore-btn');
-		const saveBtn = createBtn('save', 'Save graph positions', async () =>
-			{ graphManager.saveGraphData(); await plugin.saveSettings(); }, 'persistent-graph-save-btn');
+		const saveBtn = createBtn('save', 'Save graph positions', () => {
+			graphManager.saveGraphData();
+			void plugin.saveSettings();
+		}, 'persistent-graph-save-btn');
 
 		viewActions.prepend(saveBtn, restoreBtn, findBtn);
 	}

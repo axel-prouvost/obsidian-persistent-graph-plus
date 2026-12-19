@@ -2,8 +2,8 @@
 	"id": "persistent-graph-plus",
 	"name": "Persistent Graph Plus",
 	"version": "0.4.0",
-	"minAppVersion": "0.12.0",
-	"description": "Save and restore global graph layouts, with find, rotate, pin, workspaces, and linked-depth views",
+	"minAppVersion": "1.7.2",
+	"description": "Save and restore global graph layouts, with find, rotate, pin, workspaces, and linked-depth views.",
 	"author": "axel.prouvost (fork of Sanqui)",
 	"isDesktopOnly": true
 }

@@ -226,29 +226,33 @@ export class GraphManager {
 			return;
 		}
 
-		setTimeout(async () => {
-			for (let i = 0; i < nodePositions.length; i++) {
-				const node = nodePositions[i];
-
-				if (!graphLeaf) return;
-
-				if (!this.pinManager.isPinned(node.id)) {
-					graphLeaf.view.renderer.worker.postMessage({
-						forceNode: {
-							id: node.id,
-							x: null,
-							y: null
-						}
-					});
-				}
-			} // end for
-
-			if (this.settings.timesShowedRestoredNotification < 5 ) {
-				new Notice('Automatically restored node positions');
-				this.settings.timesShowedRestoredNotification++;
-				await this.plugin.saveSettings();
-			}
+		setTimeout(() => {
+			void this.releaseRestoredNodes(graphLeaf, nodePositions);
 		}, 7000);
+	}
+
+	private async releaseRestoredNodes(graphLeaf: CustomLeaf, nodePositions: NodePosition[]) {
+		for (let i = 0; i < nodePositions.length; i++) {
+			const node = nodePositions[i];
+
+			if (!graphLeaf) return;
+
+			if (!this.pinManager.isPinned(node.id)) {
+				graphLeaf.view.renderer.worker.postMessage({
+					forceNode: {
+						id: node.id,
+						x: null,
+						y: null
+					}
+				});
+			}
+		}
+
+		if (this.settings.timesShowedRestoredNotification < 5 ) {
+			new Notice('Automatically restored node positions');
+			this.settings.timesShowedRestoredNotification++;
+			await this.plugin.saveSettings();
+		}
 	}
 
 	/** Build undirected adjacency from Obsidian's resolved (+ optional unresolved) links. */
@@ -1132,10 +1136,14 @@ export class GraphManager {
 		this.stopAutoSave();
 
 		const minutes = Math.min(60, Math.max(1, this.settings.autoSaveIntervalMinutes || 5));
-		this.autoSaveInterval = window.setInterval(async () => {
-			this.saveGraphData();
-			await this.plugin.saveSettings();
+		this.autoSaveInterval = window.setInterval(() => {
+			void this.autoSaveTick();
 		}, minutes * 60000);
+	}
+
+	private async autoSaveTick() {
+		this.saveGraphData();
+		await this.plugin.saveSettings();
 	}
 
 	stopAutoSave() {

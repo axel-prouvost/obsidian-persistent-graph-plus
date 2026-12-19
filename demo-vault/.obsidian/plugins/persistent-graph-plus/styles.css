@@ -130,6 +130,17 @@
 	min-height: 180px;
 }
 
+.persistent-graph-note-overlay.is-placed {
+	right: auto;
+	bottom: auto;
+	aspect-ratio: auto;
+}
+
+.persistent-graph-fill {
+	width: 100% !important;
+	height: 100% !important;
+}
+
 .persistent-graph-note-overlay.is-dragging,
 .persistent-graph-note-overlay.is-resizing {
 	user-select: none;

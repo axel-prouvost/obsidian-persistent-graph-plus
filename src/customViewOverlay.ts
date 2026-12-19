@@ -86,20 +86,17 @@ function syncOverlayGraphSize(graphLeaf: WorkspaceLeaf, viewContent: HTMLElement
 		const height = Math.round(rect.height);
 		if (width < 40 || height < 40) return;
 
-		viewContent.style.width = '100%';
-		viewContent.style.height = '100%';
+		fillOverlayGraphElement(viewContent);
 
 		const containers = [renderer.containerEl, renderer.interactiveEl].filter(
 			(el): el is HTMLElement => !!el && typeof el.getBoundingClientRect === 'function'
 		);
 		for (const el of containers) {
-			el.style.width = '100%';
-			el.style.height = '100%';
+			fillOverlayGraphElement(el);
 		}
 
 		for (const canvas of Array.from(viewContent.querySelectorAll('canvas'))) {
-			canvas.style.width = '100%';
-			canvas.style.height = '100%';
+			fillOverlayGraphElement(canvas);
 		}
 
 		renderer.width = width;
@@ -142,14 +139,19 @@ function pinPanelGeometry(panel: HTMLElement, hostEl: HTMLElement) {
 	return { ...geo, hostWidth: hostRect.width, hostHeight: hostRect.height };
 }
 
+function fillOverlayGraphElement(el: HTMLElement) {
+	el.addClass('persistent-graph-fill');
+	// Clear leftover inline pixel sizes from Obsidian so the fill class can apply.
+	el.style.width = '';
+	el.style.height = '';
+}
+
 function applyPanelGeometry(panel: HTMLElement, geo: PanelGeometry) {
-	panel.style.right = 'auto';
-	panel.style.bottom = 'auto';
+	panel.addClass('is-placed');
 	panel.style.left = `${geo.left}px`;
 	panel.style.top = `${geo.top}px`;
 	panel.style.width = `${geo.width}px`;
 	panel.style.height = `${geo.height}px`;
-	panel.style.aspectRatio = 'auto';
 }
 
 function readPanelGeometry(panel: HTMLElement, hostEl: HTMLElement): PanelGeometry {
