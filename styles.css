@@ -1,0 +1,401 @@
+.persistent-graph-rotate-section {
+	padding-bottom: 8px;
+}
+
+.persistent-graph-rotate-body {
+	padding: 4px 12px 8px;
+}
+
+.persistent-graph-rotate-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.persistent-graph-rotate-row .clickable-icon {
+	flex: 0 0 auto;
+	padding: 4px;
+	cursor: pointer;
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+}
+
+.persistent-graph-rotate-row .clickable-icon:hover {
+	color: var(--text-normal);
+}
+
+/*
+ * Obsidian's native .slider fill (background-size) is unreliable outside
+ * Setting controls. Drive the track fill with a CSS variable instead.
+ */
+.persistent-graph-rotate-slider {
+	--persistent-graph-slider-height: 18px;
+	--persistent-graph-thumb-size: 16px;
+	--persistent-graph-track-height: var(--slider-track-height, 4px);
+
+	flex: 1 1 auto;
+	width: 100%;
+	height: var(--persistent-graph-slider-height);
+	margin: 0;
+	padding: 0;
+	border: none;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	background-color: transparent;
+	background-image: linear-gradient(
+		to right,
+		var(--interactive-accent) 0%,
+		var(--interactive-accent) var(--persistent-graph-rotate-pct, 0%),
+		var(--slider-track-background, var(--background-modifier-border)) var(--persistent-graph-rotate-pct, 0%),
+		var(--slider-track-background, var(--background-modifier-border)) 100%
+	);
+	background-repeat: no-repeat;
+	background-size: 100% var(--persistent-graph-track-height);
+	background-position: center left;
+	border-radius: var(--radius-s, 4px);
+}
+
+/* Full control height so the thumb margin centers on the same axis as the track fill */
+.persistent-graph-rotate-slider::-webkit-slider-runnable-track {
+	height: var(--persistent-graph-slider-height);
+	background: transparent;
+}
+
+.persistent-graph-rotate-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: var(--persistent-graph-thumb-size);
+	height: var(--persistent-graph-thumb-size);
+	margin-top: calc((var(--persistent-graph-slider-height) - var(--persistent-graph-thumb-size)) / 2);
+	border-radius: 50%;
+	border: var(--slider-thumb-border-width, 1px) solid var(--slider-thumb-border-color, var(--background-modifier-border));
+	background: var(--interactive-accent);
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.persistent-graph-rotate-slider::-moz-range-track {
+	height: var(--slider-track-height, 4px);
+	border-radius: var(--radius-s, 4px);
+	background: var(--slider-track-background, var(--background-modifier-border));
+}
+
+.persistent-graph-rotate-slider::-moz-range-progress {
+	height: var(--slider-track-height, 4px);
+	border-radius: var(--radius-s, 4px);
+	background: var(--interactive-accent);
+}
+
+.persistent-graph-rotate-slider::-moz-range-thumb {
+	width: var(--slider-thumb-width, 16px);
+	height: var(--slider-thumb-height, 16px);
+	border-radius: var(--slider-thumb-radius, 50%);
+	border: var(--slider-thumb-border-width, 1px) solid var(--slider-thumb-border-color, var(--background-modifier-border));
+	background: var(--interactive-accent);
+	cursor: pointer;
+}
+
+.persistent-graph-rotate-value {
+	text-align: center;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+
+/* Host for the note "Custom view" overlay */
+.persistent-graph-note-overlay-host {
+	position: relative;
+}
+
+.persistent-graph-note-overlay {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	/* Default square panel; free size once the user resizes */
+	--persistent-graph-overlay-size: min(340px, calc(100% - 24px), 45vh);
+	width: var(--persistent-graph-overlay-size);
+	height: var(--persistent-graph-overlay-size);
+	aspect-ratio: 1 / 1;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: var(--radius-m, 8px);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s, 0 2px 8px rgba(0, 0, 0, 0.15));
+	min-width: 180px;
+	min-height: 180px;
+}
+
+.persistent-graph-note-overlay.is-dragging,
+.persistent-graph-note-overlay.is-resizing {
+	user-select: none;
+	box-shadow: var(--shadow-l, 0 8px 24px rgba(0, 0, 0, 0.25));
+}
+
+.persistent-graph-note-overlay.is-dragging {
+	cursor: grabbing;
+}
+
+.persistent-graph-note-overlay-header {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 0 auto;
+	padding: 4px 6px 4px 10px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	cursor: grab;
+	touch-action: none;
+}
+
+.persistent-graph-note-overlay.is-dragging .persistent-graph-note-overlay-header {
+	cursor: grabbing;
+}
+
+.persistent-graph-note-overlay-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	color: var(--text-normal);
+	pointer-events: none;
+}
+
+.persistent-graph-note-overlay-resize {
+	position: absolute;
+	z-index: 40;
+	touch-action: none;
+	pointer-events: auto;
+	background: transparent;
+}
+
+.persistent-graph-note-overlay-resize-n,
+.persistent-graph-note-overlay-resize-s {
+	left: 10px;
+	right: 10px;
+	height: 6px;
+	cursor: row-resize;
+}
+
+.persistent-graph-note-overlay-resize-e,
+.persistent-graph-note-overlay-resize-w {
+	top: 10px;
+	bottom: 10px;
+	width: 6px;
+	cursor: col-resize;
+}
+
+.persistent-graph-note-overlay-resize-n {
+	top: 0;
+}
+
+.persistent-graph-note-overlay-resize-s {
+	bottom: 0;
+}
+
+.persistent-graph-note-overlay-resize-e {
+	right: 0;
+}
+
+.persistent-graph-note-overlay-resize-w {
+	left: 0;
+}
+
+.persistent-graph-note-overlay-resize-ne,
+.persistent-graph-note-overlay-resize-nw,
+.persistent-graph-note-overlay-resize-se,
+.persistent-graph-note-overlay-resize-sw {
+	width: 12px;
+	height: 12px;
+	z-index: 41;
+}
+
+.persistent-graph-note-overlay-resize-nw {
+	top: 0;
+	left: 0;
+	cursor: nwse-resize;
+}
+
+.persistent-graph-note-overlay-resize-ne {
+	top: 0;
+	right: 0;
+	cursor: nesw-resize;
+}
+
+.persistent-graph-note-overlay-resize-sw {
+	bottom: 0;
+	left: 0;
+	cursor: nesw-resize;
+}
+
+.persistent-graph-note-overlay-resize-se {
+	bottom: 0;
+	right: 0;
+	cursor: nwse-resize;
+}
+
+.persistent-graph-note-overlay-resize-n:hover,
+.persistent-graph-note-overlay-resize-s:hover,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='n'] .persistent-graph-note-overlay-resize-n,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='s'] .persistent-graph-note-overlay-resize-s {
+	background: var(--divider-color-hover, var(--interactive-accent));
+}
+
+.persistent-graph-note-overlay-resize-e:hover,
+.persistent-graph-note-overlay-resize-w:hover,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='e'] .persistent-graph-note-overlay-resize-e,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='w'] .persistent-graph-note-overlay-resize-w {
+	background: var(--divider-color-hover, var(--interactive-accent));
+}
+
+.persistent-graph-note-overlay-resize-ne:hover,
+.persistent-graph-note-overlay-resize-nw:hover,
+.persistent-graph-note-overlay-resize-se:hover,
+.persistent-graph-note-overlay-resize-sw:hover,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='ne'] .persistent-graph-note-overlay-resize-ne,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='nw'] .persistent-graph-note-overlay-resize-nw,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='se'] .persistent-graph-note-overlay-resize-se,
+.persistent-graph-note-overlay.is-resizing[data-resize-dir='sw'] .persistent-graph-note-overlay-resize-sw {
+	background: var(--divider-color-hover, var(--interactive-accent));
+}
+
+.persistent-graph-note-overlay-controls {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	flex: 0 0 auto;
+	gap: 3px;
+	position: relative;
+	z-index: 43;
+}
+
+.persistent-graph-note-overlay-depth {
+	display: flex;
+	flex: 0 0 auto;
+	position: relative;
+	z-index: 43;
+	align-items: center;
+	gap: 2px;
+	padding: 1px;
+	border-radius: var(--radius-s, 4px);
+	background: var(--background-modifier-border);
+}
+
+.persistent-graph-note-overlay-layout-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 22px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-s, 4px);
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.persistent-graph-note-overlay-layout-btn:hover {
+	color: var(--text-normal);
+	background: var(--background-modifier-hover);
+}
+
+.persistent-graph-note-overlay-layout-btn.is-active {
+	color: var(--text-on-accent, var(--text-normal));
+	background: var(--interactive-accent);
+}
+
+.persistent-graph-note-overlay-layout-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.persistent-graph-note-overlay-depth-btn {
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	border: none;
+	border-radius: var(--radius-s, 4px);
+	background: transparent;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+	line-height: 1;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.persistent-graph-note-overlay-depth-btn:hover {
+	color: var(--text-normal);
+	background: var(--background-modifier-hover);
+}
+
+.persistent-graph-note-overlay-depth-btn.is-active {
+	color: var(--text-on-accent, var(--text-normal));
+	background: var(--interactive-accent);
+}
+
+.persistent-graph-note-overlay-close {
+	flex: 0 0 auto;
+	position: relative;
+	z-index: 43;
+	padding: 4px;
+	cursor: pointer;
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+}
+
+.persistent-graph-note-overlay-close:hover {
+	color: var(--text-normal);
+}
+
+.persistent-graph-note-overlay-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	position: relative;
+	overflow: hidden;
+	pointer-events: auto;
+}
+
+.persistent-graph-note-overlay-graph {
+	position: absolute !important;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	pointer-events: auto;
+	overflow: hidden;
+}
+
+/* Force every Obsidian graph layer to fill the overlay (overrides inline px sizes) */
+.persistent-graph-note-overlay-graph,
+.persistent-graph-note-overlay-graph > *,
+.persistent-graph-note-overlay-graph canvas,
+.persistent-graph-note-overlay-graph iframe {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	pointer-events: auto;
+}
+
+/* Hide Obsidian graph chrome inside the mini overlay */
+.persistent-graph-note-overlay .graph-controls,
+.persistent-graph-note-overlay .graph-controls-button,
+.persistent-graph-note-overlay .view-header,
+.persistent-graph-note-overlay .view-actions {
+	display: none !important;
+}
+
+/* Keep the real graph leaf alive for its worker, but out of sight */
+.workspace-leaf.persistent-graph-overlay-source-leaf,
+.workspace-tab-header.persistent-graph-overlay-source-leaf {
+	display: none !important;
+}

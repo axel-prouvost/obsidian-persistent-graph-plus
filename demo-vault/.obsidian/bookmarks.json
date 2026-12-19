@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "type": "graph",
+      "ctime": 1735689600000,
+      "title": "Global",
+      "options": {
+        "collapse-filter": false,
+        "search": "",
+        "showTags": false,
+        "showAttachments": false,
+        "hideUnresolved": true,
+        "showOrphans": true,
+        "collapse-color-groups": false,
+        "colorGroups": [
+          {
+            "query": "path:Concepts",
+            "color": { "a": 1, "rgb": 5431378 }
+          },
+          {
+            "query": "path:Methods",
+            "color": { "a": 1, "rgb": 14701138 }
+          },
+          {
+            "query": "path:Papers",
+            "color": { "a": 1, "rgb": 16101699 }
+          },
+          {
+            "query": "path:People",
+            "color": { "a": 1, "rgb": 10980346 }
+          }
+        ],
+        "collapse-display": false,
+        "showArrow": false,
+        "textFadeMultiplier": 0,
+        "nodeSizeMultiplier": 1.2,
+        "lineSizeMultiplier": 1,
+        "collapse-forces": false,
+        "centerStrength": 0.5,
+        "repelStrength": 10,
+        "linkStrength": 1,
+        "linkDistance": 180,
+        "scale": 1,
+        "close": false
+      }
+    }
+  ]
+}

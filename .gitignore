@@ -1,0 +1,29 @@
+# vscode
+.vscode 
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Don't include the compiled main.js file in the repo.
+# They should be uploaded to GitHub releases instead.
+main.js
+
+# Exclude sourcemaps
+*.map
+
+# obsidian
+data.json
+
+# demo vault runtime state
+demo-vault/.obsidian/workspace.json
+demo-vault/.obsidian/workspace-mobile.json
+demo-vault/.obsidian/cache
+demo-vault/.obsidian/plugins/persistent-graph-plus/data.json
+demo-vault/.obsidian/plugins/persistent-graph-plus/main.js
+
+# intermediate screenshot captures
+media/screenshots/_raw/
